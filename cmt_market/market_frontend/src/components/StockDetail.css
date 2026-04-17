@@ -1,0 +1,159 @@
+/* ============================================
+   StockDetail — Dark Terminal Style
+   ============================================ */
+
+.stock-detail {
+  width: 100%;
+}
+
+/* Header */
+.sd-header {
+  margin-bottom: 24px;
+}
+
+.sd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  margin-bottom: 20px;
+}
+
+.sd-back:hover {
+  color: var(--text-primary);
+  background: var(--bg-card);
+}
+
+.sd-hero {
+  padding: 24px 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.sd-symbol-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.sd-symbol {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.sd-live-badge {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  padding: 3px 8px;
+  border-radius: 100px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.sd-live-badge.live {
+  color: var(--price-up);
+  background: var(--price-up-bg);
+  border-color: rgba(34, 197, 94, 0.2);
+}
+
+.sd-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 4px 0;
+  border-radius: var(--radius-sm);
+  transition: background 0.3s ease;
+}
+
+.sd-price {
+  font-family: var(--font-mono);
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -1px;
+}
+
+.sd-price.up { color: var(--price-up); }
+.sd-price.down { color: var(--price-down); }
+.sd-price.neutral { color: var(--text-primary); }
+
+.sd-change {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.sd-change.up {
+  color: var(--price-up);
+  background: var(--price-up-bg);
+}
+
+.sd-change.down {
+  color: var(--price-down);
+  background: var(--price-down-bg);
+}
+
+/* Tabs */
+.sd-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-subtle);
+}
+
+.sd-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.sd-tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-card);
+}
+
+.sd-tab.active {
+  color: var(--text-primary);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Tab Content */
+.sd-tab-content {
+  animation: fadeIn 0.3s ease-out;
+}

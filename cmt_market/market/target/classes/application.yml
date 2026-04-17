@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: market-data-service
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/trading_system
+    username: root
+    password: Abhi-iit10
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+  
+  sql:
+    init:
+      mode: never  # Set to 'always' to run schema.sql and data.sql on startup
+  
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: market-data-ltp-consumer
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      max-poll-records: 500
+      fetch-min-size: 1
+      fetch-max-wait: 100
+
+server:
+  port: 8082  # REST API and WebSocket port
+
+# Market Data Configuration
+# WebSocket endpoint: ws://localhost:8082/market-data
+market:
+  database:
+    poll-interval-ms: 1000  # Query executions every 1 second
+  
+  kafka:
+    topic: ltp-updates
+    consume-interval-ms: 200  # Consume from Kafka every 200ms
+
+# Actuator Endpoints for Monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info
+  simple:
+    metrics:
+      export:
+        enabled: true
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    '[com.market]': DEBUG
+    '[com.market.websocket]': DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
